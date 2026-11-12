@@ -15,11 +15,11 @@ interface HeroWord {
 const HERO_LINES: HeroWord[][] = [
   [{ text: "Make" }, { text: "AI", variant: "ai" }],
   [{ text: "Marketing" }, { text: "Work" }],
-  [{ text: "For" }, { text: "Your" }, { text: "Indian", variant: "accent" }],
+  [{ text: "For" }, { text: "Your" }],
   [{ text: "Business", variant: "accent" }],
 ];
 
-const FULL_TEXT = "Make AI Marketing Work For Your Indian Business";
+const FULL_TEXT = "Make AI Marketing Work For Your Business";
 
 interface HeroHeadlineProps {
   /** Typography utility classes (font/size/weight/color/line-height) — kept

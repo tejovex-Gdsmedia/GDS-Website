@@ -55,7 +55,7 @@ export default function WorkPage() {
       <Revealable>
         <PageHero
         title="Our Work & Case Studies"
-        subtitle="Explore our interactive portfolio featuring cinematic AI ads, brand blueprints, and growth engines for Indian businesses."
+        subtitle="Explore our interactive portfolio featuring cinematic AI ads, brand blueprints, and growth engines for businesses worldwide."
         badge="Portfolio Magazine"
         breadcrumbs={[{ label: "Work", href: routeConfig.path }]}
         videoSrc="/videos/about-hero.mp4" />

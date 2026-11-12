@@ -200,3 +200,42 @@ body {
     background-size: 100% 0.09em;
   }
 }
+
+/* ── Portfolio / case-study card animated border ───────────────────────────
+   components/home/CaseStudyCard.tsx. A conic-gradient square, oversized and
+   centred behind the card, continuously rotated via transform only; its
+   opacity (not the gradient itself) rises on hover, so every animated
+   property here is transform or opacity. */
+.case-card-glow {
+  position: absolute;
+  inset: -75%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(0, 118, 163, 0.55) 70deg,
+    transparent 140deg,
+    rgba(255, 152, 16, 0.55) 230deg,
+    transparent 300deg,
+    rgba(0, 118, 163, 0.55) 360deg
+  );
+  animation: case-card-spin 9s linear infinite;
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+
+.group:hover .case-card-glow {
+  opacity: 0.8;
+}
+
+@keyframes case-card-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-card-glow {
+    animation: none;
+  }
+}

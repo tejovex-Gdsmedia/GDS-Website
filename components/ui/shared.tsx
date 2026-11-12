@@ -127,30 +127,6 @@ export function ClientLogoPlaceholder({ label }: { label: string }) {
   );
 }
 
-/** Placeholder for case study cards — to be filled with real approved content */
-export function CaseStudyPlaceholder({ industry }: { industry: string }) {
-  return (
-    <div className="rounded-md border border-brand-blue/15 bg-brand-surface/40 shadow-soft-sm p-8 flex flex-col justify-between hover:shadow-soft hover:border-brand-blue/40 transition-all duration-300">
-      <div>
-        <span className="font-mono text-[10px] font-black text-brand-blue uppercase tracking-widest bg-brand-blue/10 px-2 py-1 rounded-full border border-brand-blue/20">
-          // PORTFOLIO SLOT
-        </span>
-        <h3 className="font-display text-xl font-black text-brand-ink uppercase mt-4 mb-2">
-          {industry}
-        </h3>
-        {/* TODO: replace with real approved case study content */}
-        <p className="font-mono text-brand-ink/40 text-xs mt-3 leading-relaxed">
-          Case study coming soon — real results and metrics to be added here.
-        </p>
-      </div>
-      <div className="mt-8 pt-4 border-t border-brand-ink/10 flex items-center justify-between">
-        <span className="font-mono text-[10px] text-brand-blue uppercase">Status: Pending Verification</span>
-        <span className="font-mono text-xs font-bold text-brand-ink">GDS ARCHIVE</span>
-      </div>
-    </div>
-  );
-}
-
 /** Placeholder for testimonials — real approved quotes only */
 export function TestimonialPlaceholder() {
   return (

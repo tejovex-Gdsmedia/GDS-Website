@@ -40,7 +40,7 @@ export default function AboutPage() {
       <Revealable>
         <PageHero
           title="About GDS Media"
-          subtitle="We combine AI specialists, content strategists and performance marketers to help Indian businesses compete and win."
+          subtitle="We combine AI specialists, content strategists and performance marketers to help businesses compete and win."
           badge="Our Mission & Team"
           breadcrumbs={[{ label: "About", href: "/about" }]}
           videoSrc="/videos/about-hero.mp4"

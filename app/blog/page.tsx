@@ -18,7 +18,7 @@ export default function BlogIndexPage() {
     <div>
       <JsonLd data={[breadcrumbSchema([{ name: "Home", href: "/" }, { name: "Blog", href: routeConfig.path }])]} />
       <Revealable>
-        <PageHero title="GDS Media Insights & Blog" subtitle="Practical guides, insights, and strategies on AI advertising, video marketing, and sales automation for Indian businesses." badge="Blog" breadcrumbs={[{ label: "Blog", href: routeConfig.path }]}   videoSrc="/videos/about-hero.mp4" />
+        <PageHero title="GDS Media Insights & Blog" subtitle="Practical guides, insights, and strategies on AI advertising, video marketing, and sales automation for businesses." badge="Blog" breadcrumbs={[{ label: "Blog", href: routeConfig.path }]}   videoSrc="/videos/about-hero.mp4" />
       </Revealable>
       <Revealable>
         <section className="py-24 px-4 max-w-4xl mx-auto">

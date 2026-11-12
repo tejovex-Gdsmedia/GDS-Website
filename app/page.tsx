@@ -2,7 +2,8 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { getRoute, CALENDLY_URL, WHATSAPP_URL } from "@/lib/routes";
 import { buildMetadata } from "@/lib/metadata";
-import { CtaSection, CaseStudyPlaceholder, TestimonialPlaceholder } from "@/components/ui/shared";
+import { CtaSection, TestimonialPlaceholder } from "@/components/ui/shared";
+import { CaseStudyCard } from "@/components/home/CaseStudyCard";
 import { LogoMarquee } from "@/components/home/LogoMarquee";
 import { JsonLd } from "@/components/schema/JsonLd";
 import { faqSchema } from "@/lib/schema";
@@ -59,7 +60,7 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto relative z-10">
             <div className="max-w-3xl">
               <span className="inline-block font-mono text-xs font-black uppercase tracking-widest text-brand-blue bg-brand-blue/10 border border-brand-blue/25 rounded-full px-4 py-1.5 mb-8">
-                // AI-Powered Digital Marketing for Indian MSMEs
+                // AI-Powered Digital Marketing for MSMEs
               </span>
               <HeroHeadline className="font-display text-5xl sm:text-7xl lg:text-8xl font-black text-brand-ink leading-[0.95] tracking-tighter mb-8" />
               <p className="font-mono text-lg sm:text-xl text-brand-ink/80 max-w-2xl mb-12 leading-relaxed">
@@ -92,8 +93,8 @@ export default function HomePage() {
       <Revealable>
         <section className="py-16 border-b border-brand-blue/15 bg-brand-bg px-4">
           <div className="max-w-7xl mx-auto">
-            <p className="font-mono text-center text-xs font-bold uppercase tracking-widest text-brand-ink/50 mb-10">
-              // Trusted by Indian business owners across retail, healthcare, real estate & more
+            <p className="font-mono text-left text-xs font-bold uppercase tracking-widest text-brand-ink/50 mb-10">
+              // Trusted by business owners across retail, healthcare, real estate & more
             </p>
             <LogoMarquee />
           </div>
@@ -294,10 +295,51 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <CaseStudyPlaceholder industry="Healthcare & Aesthetics" />
-            <CaseStudyPlaceholder industry="Real Estate Development" />
-            <CaseStudyPlaceholder industry="Retail & D2C Brand" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+            <CaseStudyCard
+              index={0}
+              industry="Healthcare & Aesthetics"
+              metrics={[
+                { value: "+X%", label: "Leads" },
+                { value: "-X%", label: "Cost/Lead" },
+                { value: "Xx", label: "ROAS" },
+              ]}
+              icon={
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-5 h-5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s-6.5-4.35-9-8.3C1.2 9.1 2.6 5.5 6 4.6c2-.5 3.9.3 5 1.9 1.1-1.6 3-2.4 5-1.9 3.4.9 4.8 4.5 3 8.1-2.5 3.95-9 8.3-9 8.3Z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M8.5 12h2l1.2-2.4 1.6 4.8L14.5 12H16" />
+                </svg>
+              }
+            />
+            <CaseStudyCard
+              index={1}
+              industry="Real Estate Development"
+              metrics={[
+                { value: "+X%", label: "Leads" },
+                { value: "-X%", label: "Cost/Lead" },
+                { value: "Xx", label: "ROAS" },
+              ]}
+              icon={
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-5 h-5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 11h.01M15 11h.01M9 7h.01M15 7h.01" />
+                </svg>
+              }
+            />
+            <CaseStudyCard
+              index={2}
+              industry="Retail & D2C Brand"
+              metrics={[
+                { value: "+X%", label: "Leads" },
+                { value: "-X%", label: "Cost/Lead" },
+                { value: "Xx", label: "ROAS" },
+              ]}
+              icon={
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-5 h-5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 7h12l1 13H5L6 7Z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 10V6a3 3 0 1 1 6 0v4" />
+                </svg>
+              }
+            />
           </div>
         </section>
       </Revealable>
