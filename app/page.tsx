@@ -10,6 +10,8 @@ import { faqSchema } from "@/lib/schema";
 import Revealable from "@/components/animations/Revealable";
 import { NeuralHero } from "@/components/home/LazyHero";
 import HeroHeadline from "@/components/HeroHeadline";
+import { PillarCard } from "@/components/home/PillarCard";
+import { PillarConnector } from "@/components/home/PillarConnector";
 
 const routeConfig = getRoute("/")!;
 export const metadata: Metadata = buildMetadata(routeConfig);
@@ -118,90 +120,59 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <Revealable delay={0}>
-              <div className="h-full rounded-lg border border-brand-blue/20 bg-brand-surface/30 shadow-soft-sm p-10 flex flex-col justify-between relative group hover:border-brand-blue/60 hover:-translate-y-2 hover:shadow-soft-lg transition-all duration-300 ease-out">
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="font-mono text-xs font-black text-brand-blue uppercase tracking-widest bg-brand-blue/10 px-3 py-1 rounded-full border border-brand-blue/20 transition-colors duration-300 group-hover:bg-brand-blue group-hover:text-white">
-                      PILLAR 01
-                    </span>
-                    <span className="font-mono text-xs text-brand-ink/30">BLUEPRINT</span>
-                  </div>
-                  <h3 className="font-display text-3xl font-black text-brand-ink uppercase mb-4 tracking-tight">
-                    BLUEPRINT
-                  </h3>
-                  <p className="font-mono text-brand-ink/70 text-sm leading-relaxed mb-8">
-                    Strategy + Brand. We define your unique positioning, audience psychology, and messaging roadmap before spending a single rupee on ads.
-                  </p>
-                </div>
-                <div>
-                  <Link
-                    href="/services/brand-creative"
-                    className="font-mono text-xs font-black uppercase tracking-wider text-brand-blue hover:underline inline-flex items-center gap-2 bg-brand-blue/10 px-4 py-2 rounded-full border border-brand-blue/20 transition-all duration-300"
-                  >
-                    Explore Brand Strategy
-                    <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
-                  </Link>
-                </div>
-              </div>
-            </Revealable>
+          <PillarConnector />
 
-            <Revealable delay={120}>
-              <div className="h-full rounded-lg border border-brand-blue/20 bg-brand-surface/30 shadow-soft-sm p-10 flex flex-col justify-between relative group hover:border-brand-blue/60 hover:-translate-y-2 hover:shadow-soft-lg transition-all duration-300 ease-out">
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="font-mono text-xs font-black text-brand-blue uppercase tracking-widest bg-brand-blue/10 px-3 py-1 rounded-full border border-brand-blue/20 transition-colors duration-300 group-hover:bg-brand-blue group-hover:text-white">
-                      PILLAR 02
-                    </span>
-                    <span className="font-mono text-xs text-brand-ink/30">STUDIO</span>
-                  </div>
-                  <h3 className="font-display text-3xl font-black text-brand-ink uppercase mb-4 tracking-tight">
-                    STUDIO
-                  </h3>
-                  <p className="font-mono text-brand-ink/70 text-sm leading-relaxed mb-8">
-                    AI Creative + Storytelling. Cinematic ad films, AI brand ambassadors, branded micro-dramas, jingles, and product spotlights without studio budgets.
-                  </p>
-                </div>
-                <div>
-                  <Link
-                    href="/services"
-                    className="font-mono text-xs font-black uppercase tracking-wider text-brand-blue hover:underline inline-flex items-center gap-2 bg-brand-blue/10 px-4 py-2 rounded-full border border-brand-blue/20 transition-all duration-300"
-                  >
-                    Explore Creative Studio
-                    <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
-                  </Link>
-                </div>
-              </div>
-            </Revealable>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+            <PillarCard
+              index={0}
+              number="01"
+              icon={
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-full h-full">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" />
+                  <circle cx="12" cy="12" r="3.2" />
+                </svg>
+              }
+              pillarLabel="PILLAR 01"
+              shortTag="BLUEPRINT"
+              title="BLUEPRINT"
+              description="Strategy + Brand. We define your unique positioning, audience psychology, and messaging roadmap before spending a single rupee on ads."
+              linkLabel="Explore Brand Strategy"
+              href="/services/brand-creative"
+            />
 
-            <Revealable delay={240}>
-              <div className="h-full rounded-lg border border-brand-blue/20 bg-brand-surface/30 shadow-soft-sm p-10 flex flex-col justify-between relative group hover:border-brand-blue/60 hover:-translate-y-2 hover:shadow-soft-lg transition-all duration-300 ease-out">
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="font-mono text-xs font-black text-brand-blue uppercase tracking-widest bg-brand-blue/10 px-3 py-1 rounded-full border border-brand-blue/20 transition-colors duration-300 group-hover:bg-brand-blue group-hover:text-white">
-                      PILLAR 03
-                    </span>
-                    <span className="font-mono text-xs text-brand-ink/30">GROWTH</span>
-                  </div>
-                  <h3 className="font-display text-3xl font-black text-brand-ink uppercase mb-4 tracking-tight">
-                    GROWTH ENGINE
-                  </h3>
-                  <p className="font-mono text-brand-ink/70 text-sm leading-relaxed mb-8">
-                    AI Advertising + Sales Automation. Meta & Google performance marketing paired with instant WhatsApp replies and AI voice calling follow-up.
-                  </p>
-                </div>
-                <div>
-                  <Link
-                    href="/services/performance-marketing"
-                    className="font-mono text-xs font-black uppercase tracking-wider text-brand-blue hover:underline inline-flex items-center gap-2 bg-brand-blue/10 px-4 py-2 rounded-full border border-brand-blue/20 transition-all duration-300"
-                  >
-                    Explore Growth Engine
-                    <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
-                  </Link>
-                </div>
-              </div>
-            </Revealable>
+            <PillarCard
+              index={1}
+              number="02"
+              icon={
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-full h-full">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M23 7 16 12l7 5V7Z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M1 5.5A1.5 1.5 0 0 1 2.5 4h11A1.5 1.5 0 0 1 15 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 18.5v-13Z" />
+                </svg>
+              }
+              pillarLabel="PILLAR 02"
+              shortTag="STUDIO"
+              title="STUDIO"
+              description="AI Creative + Storytelling. Cinematic ad films, AI brand ambassadors, branded micro-dramas, jingles, and product spotlights without studio budgets."
+              linkLabel="Explore Creative Studio"
+              href="/services"
+            />
+
+            <PillarCard
+              index={2}
+              number="03"
+              icon={
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-full h-full">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 17 9 11l4 4 8-8" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 7h6v6" />
+                </svg>
+              }
+              pillarLabel="PILLAR 03"
+              shortTag="GROWTH"
+              title="GROWTH ENGINE"
+              description="AI Advertising + Sales Automation. Meta & Google performance marketing paired with instant WhatsApp replies and AI voice calling follow-up."
+              linkLabel="Explore Growth Engine"
+              href="/services/performance-marketing"
+            />
           </div>
         </section>
       </Revealable>

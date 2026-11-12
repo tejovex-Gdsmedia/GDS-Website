@@ -239,3 +239,35 @@ body {
     animation: none;
   }
 }
+
+/* Pillar card link — shine sweep on hover (pure transform, clipped by overflow:hidden) */
+.pillar-link-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.pillar-link-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.group:hover .pillar-link-shine::after {
+  transform: translateX(130%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillar-link-shine::after {
+    transition: none;
+    transform: translateX(-130%);
+  }
+}
