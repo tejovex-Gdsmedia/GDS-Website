@@ -7,7 +7,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 import Revealable from "@/components/animations/Revealable";
 import { MissionSection } from "@/components/about/MissionSection";
 import { AnimatedExpertiseGrid } from "@/components/about/AnimatedExpertiseGrid";
-import { AnimatedTestimonialsGrid } from "@/components/about/AnimatedTestimonialsGrid";
+import { TestimonialsCarousel } from "@/components/about/TestimonialsCarousel";
 
 const routeConfig = getRoute("/about")!;
 export const metadata: Metadata = buildMetadata(routeConfig);
@@ -117,7 +117,7 @@ export default function AboutPage() {
               </h2>
               <p className="font-mono text-brand-ink/60 text-sm">Real feedback from business owners who work with GDS Media.</p>
             </div>
-            <AnimatedTestimonialsGrid count={2} />
+            <TestimonialsCarousel />
           </div>
         </section>
       </Revealable>
