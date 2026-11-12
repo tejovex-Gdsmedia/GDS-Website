@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ClosingCta } from "@/components/ui/closing-cta";
+import { AnimatedHeroContent } from "@/components/ui/animated-hero-content";
 
 interface CtaSectionProps {
   heading?: string;
@@ -26,9 +27,11 @@ interface PageHeroProps {
   /** Optional background video for this page's hero only (e.g. /videos/about-hero.mp4). */
   videoSrc?: string;
   videoPoster?: string;
+  /** Opt-in entrance animation (text reveal + floating glow) for the badge/heading/subtitle. Defaults to off, so every existing call site is unaffected. */
+  animated?: boolean;
 }
 
-export function PageHero({ title, subtitle, badge, breadcrumbs, videoSrc, videoPoster }: PageHeroProps) {
+export function PageHero({ title, subtitle, badge, breadcrumbs, videoSrc, videoPoster, animated = false }: PageHeroProps) {
   // Falls back to a lightweight generated placeholder (no real video frame
   // available — ffmpeg isn't available in this environment to extract one)
   // so there's an instant paint instead of a blank/black flash before the
@@ -69,18 +72,24 @@ export function PageHero({ title, subtitle, badge, breadcrumbs, videoSrc, videoP
             ))}
           </nav>
         )}
-        {badge && (
-          <span className="inline-block font-mono text-xs font-black uppercase tracking-widest text-brand-blue bg-brand-blue/10 border border-brand-blue/25 rounded-full px-4 py-1.5 mb-6">
-            // {badge}
-          </span>
-        )}
-        <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-brand-ink uppercase tracking-tighter leading-none mb-6">
-          {title}
-        </h1>
-        {subtitle && (
-          <p className="font-mono text-lg text-brand-ink/70 max-w-3xl leading-relaxed">
-            {subtitle}
-          </p>
+        {animated ? (
+          <AnimatedHeroContent badge={badge} title={title} subtitle={subtitle} />
+        ) : (
+          <>
+            {badge && (
+              <span className="inline-block font-mono text-xs font-black uppercase tracking-widest text-brand-blue bg-brand-blue/10 border border-brand-blue/25 rounded-full px-4 py-1.5 mb-6">
+                // {badge}
+              </span>
+            )}
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-brand-ink uppercase tracking-tighter leading-none mb-6">
+              {title}
+            </h1>
+            {subtitle && (
+              <p className="font-mono text-lg text-brand-ink/70 max-w-3xl leading-relaxed">
+                {subtitle}
+              </p>
+            )}
+          </>
         )}
       </div>
     </section>
