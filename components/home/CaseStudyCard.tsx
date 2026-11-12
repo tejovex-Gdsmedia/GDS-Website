@@ -3,15 +3,9 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 
-export interface CaseStudyMetric {
-  value: string;
-  label: string;
-}
-
 interface CaseStudyCardProps {
   industry: string;
   icon: React.ReactNode;
-  metrics: CaseStudyMetric[];
   /** Position in the grid — staggers this card's scroll-reveal. */
   index?: number;
 }
@@ -20,10 +14,9 @@ interface CaseStudyCardProps {
  * Portfolio/case-study placeholder card: soft shadow, a slowly-rotating
  * conic-gradient "glow" border (see .case-card-glow in globals.css — pure
  * transform + opacity, no layout-affecting properties), a hover lift, and a
- * staggered whileInView reveal. Metrics and the "Coming Soon" status are
- * explicitly marked as placeholders — no real figures are invented here.
+ * staggered whileInView reveal.
  */
-export function CaseStudyCard({ industry, icon, metrics, index = 0 }: CaseStudyCardProps) {
+export function CaseStudyCard({ industry, icon, index = 0 }: CaseStudyCardProps) {
   const shouldReduceMotion = useReducedMotion();
 
   const card = (
@@ -47,35 +40,9 @@ export function CaseStudyCard({ industry, icon, metrics, index = 0 }: CaseStudyC
           <p className="font-mono text-brand-ink/40 text-xs mb-6 leading-relaxed">
             Case study coming soon — real results and metrics to be added here.
           </p>
-
-          {/* TODO: placeholder metrics — replace with real, approved figures */}
-          <div className="grid grid-cols-3 gap-2 mb-6">
-            {metrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="rounded-sm bg-brand-blue/5 border border-brand-blue/10 px-1.5 py-2 text-center"
-              >
-                <div className="font-display text-sm sm:text-base font-black text-brand-blue leading-none">
-                  {metric.value}
-                </div>
-                <div className="font-mono text-[8px] sm:text-[9px] text-brand-ink/40 uppercase tracking-wide mt-1">
-                  {metric.label}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
 
-        <div className="pt-4 border-t border-brand-ink/10 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-brand-orange uppercase tracking-wide whitespace-nowrap">
-            <span className="relative flex h-1.5 w-1.5 flex-shrink-0">
-              {!shouldReduceMotion && (
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75" />
-              )}
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-brand-orange" />
-            </span>
-            Coming Soon
-          </span>
+        <div className="pt-4 border-t border-brand-ink/10 flex items-center justify-end">
           <Link
             href="/work"
             className="group/link font-mono text-[10px] font-bold text-brand-blue uppercase tracking-wide inline-flex items-center gap-1 hover:underline whitespace-nowrap"

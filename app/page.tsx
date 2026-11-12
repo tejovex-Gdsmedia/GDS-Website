@@ -299,11 +299,6 @@ export default function HomePage() {
             <CaseStudyCard
               index={0}
               industry="Healthcare & Aesthetics"
-              metrics={[
-                { value: "+X%", label: "Leads" },
-                { value: "-X%", label: "Cost/Lead" },
-                { value: "Xx", label: "ROAS" },
-              ]}
               icon={
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-5 h-5">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s-6.5-4.35-9-8.3C1.2 9.1 2.6 5.5 6 4.6c2-.5 3.9.3 5 1.9 1.1-1.6 3-2.4 5-1.9 3.4.9 4.8 4.5 3 8.1-2.5 3.95-9 8.3-9 8.3Z" />
@@ -314,11 +309,6 @@ export default function HomePage() {
             <CaseStudyCard
               index={1}
               industry="Real Estate Development"
-              metrics={[
-                { value: "+X%", label: "Leads" },
-                { value: "-X%", label: "Cost/Lead" },
-                { value: "Xx", label: "ROAS" },
-              ]}
               icon={
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-5 h-5">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 11h.01M15 11h.01M9 7h.01M15 7h.01" />
@@ -328,11 +318,6 @@ export default function HomePage() {
             <CaseStudyCard
               index={2}
               industry="Retail & D2C Brand"
-              metrics={[
-                { value: "+X%", label: "Leads" },
-                { value: "-X%", label: "Cost/Lead" },
-                { value: "Xx", label: "ROAS" },
-              ]}
               icon={
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-5 h-5">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 7h12l1 13H5L6 7Z" />
