@@ -53,19 +53,21 @@ function QuoteCard({ testimonial, hidden }: { testimonial: Testimonial; hidden?:
 }
 
 /**
- * Renders testimonials from data/testimonials.ts. While every entry is a
- * placeholder (today's state), it stays exactly as the plain two-card
- * grid (AnimatedTestimonialsGrid) -- no carousel over placeholder text.
- * Once real entries are added, this switches to an auto-scrolling
- * marquee (duplicated track, CSS transform loop, paused on hover) with
- * a card hover lift/glow, a fade-in quote, and animated quote marks.
+ * Renders testimonials from data/testimonials.ts. Only entries with
+ * approved: true are shown. While none are approved (today's state,
+ * including the 3 pending quotes awaiting review), this stays exactly
+ * as the plain two-card grid (AnimatedTestimonialsGrid) -- no carousel
+ * over unapproved content. Once entries are marked approved, this
+ * switches to an auto-scrolling marquee (duplicated track, CSS
+ * transform loop, paused on hover) with a card hover lift/glow, a
+ * fade-in quote, and animated quote marks.
  */
 export function TestimonialsCarousel() {
   const reduced = useReducedMotion() ?? false;
-  const real = testimonials.filter((t) => !t.placeholder && t.quote?.trim());
+  const approved = testimonials.filter((t) => t.approved && t.quote?.trim());
 
-  if (real.length === 0) {
-    return <AnimatedTestimonialsGrid count={testimonials.length || 2} />;
+  if (approved.length === 0) {
+    return <AnimatedTestimonialsGrid count={2} />;
   }
 
   return (
@@ -80,11 +82,11 @@ export function TestimonialsCarousel() {
           if (!reduced) e.currentTarget.style.animationPlayState = "running";
         }}
       >
-        {real.map((t, i) => (
+        {approved.map((t, i) => (
           <QuoteCard key={`a-${i}`} testimonial={t} />
         ))}
         {!reduced &&
-          real.map((t, i) => <QuoteCard key={`b-${i}`} testimonial={t} hidden />)}
+          approved.map((t, i) => <QuoteCard key={`b-${i}`} testimonial={t} hidden />)}
       </div>
     </div>
   );
