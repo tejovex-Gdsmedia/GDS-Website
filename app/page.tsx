@@ -12,6 +12,8 @@ import { NeuralHero } from "@/components/home/LazyHero";
 import HeroHeadline from "@/components/HeroHeadline";
 import { PillarCard } from "@/components/home/PillarCard";
 import { PillarConnector } from "@/components/home/PillarConnector";
+import { ComparisonCards } from "@/components/home/ComparisonCards";
+import { HomeFaqList } from "@/components/home/HomeFaqList";
 
 const routeConfig = getRoute("/")!;
 export const metadata: Metadata = buildMetadata(routeConfig);
@@ -193,55 +195,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="rounded-lg border border-red-500/25 bg-red-950/10 shadow-soft-sm p-10">
-                <h3 className="font-display text-2xl font-black text-red-400 uppercase mb-8 border-b border-red-500/20 pb-4">
-                  [X] Traditional Agencies
-                </h3>
-                <ul className="space-y-6 font-mono text-sm text-brand-ink/80">
-                  <li className="flex items-start gap-4 border-b border-red-500/10 pb-4">
-                    <span className="text-red-400 font-black text-lg">✕</span>
-                    <span>High production budgets and multi-week shoot schedules.</span>
-                  </li>
-                  <li className="flex items-start gap-4 border-b border-red-500/10 pb-4">
-                    <span className="text-red-400 font-black text-lg">✕</span>
-                    <span>Disconnected teams (creative agency doesn&apos;t talk to the media buyer).</span>
-                  </li>
-                  <li className="flex items-start gap-4 border-b border-red-500/10 pb-4">
-                    <span className="text-red-400 font-black text-lg">✕</span>
-                    <span>Leads arrive, sit for hours, and go cold before anyone calls them.</span>
-                  </li>
-                  <li className="flex items-start gap-4">
-                    <span className="text-red-400 font-black text-lg">✕</span>
-                    <span>Vanity metrics (likes & impressions) instead of closed sales.</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="rounded-lg border border-brand-blue/50 bg-brand-blue/5 shadow-soft-sm p-10">
-                <h3 className="font-display text-2xl font-black text-brand-blue uppercase mb-8 border-b border-brand-blue/25 pb-4">
-                  [✓] GDS Lead-to-Sale Engine
-                </h3>
-                <ul className="space-y-6 font-mono text-sm text-brand-ink/90">
-                  <li className="flex items-start gap-4 border-b border-brand-blue/20 pb-4">
-                    <span className="text-brand-blue font-black text-lg">✓</span>
-                    <span>Cinematic AI creatives produced in days, not weeks, at a fraction of the cost.</span>
-                  </li>
-                  <li className="flex items-start gap-4 border-b border-brand-blue/20 pb-4">
-                    <span className="text-brand-blue font-black text-lg">✓</span>
-                    <span>Fully connected pipeline: Brand → Ad → Lead → WhatsApp → Voice Call → Sale.</span>
-                  </li>
-                  <li className="flex items-start gap-4 border-b border-brand-blue/20 pb-4">
-                    <span className="text-brand-blue font-black text-lg">✓</span>
-                    <span>Instant Reply Assistant responds to every lead on WhatsApp within seconds.</span>
-                  </li>
-                  <li className="flex items-start gap-4">
-                    <span className="text-brand-blue font-black text-lg">✓</span>
-                    <span>AI Voice Follow-Up Agent calls leads automatically to qualify them for your team.</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
+            <ComparisonCards />
           </div>
         </section>
       </Revealable>
@@ -313,23 +267,7 @@ export default function HomePage() {
               </h2>
             </div>
 
-            <div className="space-y-6">
-              {HOME_FAQS.map((faq, i) => (
-                <div key={i} className="rounded-md border border-brand-blue/15 bg-brand-surface/40 shadow-soft-sm p-8 hover:shadow-soft hover:border-brand-blue/40 transition-all duration-300">
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className="font-mono text-xs font-black text-brand-blue bg-brand-blue/10 px-2 py-0.5 rounded-full border border-brand-blue/20">
-                      Q.0{i + 1}
-                    </span>
-                    <h3 className="font-display text-lg sm:text-xl font-black text-brand-ink uppercase tracking-tight">
-                      {faq.question}
-                    </h3>
-                  </div>
-                  <p className="font-mono text-brand-ink/70 text-sm leading-relaxed pl-10">
-                    {faq.answer}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <HomeFaqList items={HOME_FAQS} />
           </div>
         </section>
       </Revealable>

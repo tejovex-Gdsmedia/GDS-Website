@@ -271,3 +271,40 @@ body {
     transform: translateX(-130%);
   }
 }
+
+/* GDS comparison card — ambient rotating gradient glow ring (winning option) */
+.gds-engine-glow {
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(0, 118, 163, 0.55) 80deg,
+    transparent 160deg,
+    rgba(255, 152, 16, 0.45) 260deg,
+    transparent 340deg,
+    rgba(0, 118, 163, 0.55) 360deg
+  );
+  animation: gds-engine-spin 11s linear infinite;
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.group:hover .gds-engine-glow {
+  opacity: 0.55;
+}
+
+@keyframes gds-engine-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gds-engine-glow {
+    animation: none;
+    opacity: 0.25;
+  }
+}
