@@ -8,6 +8,8 @@ export const WHATSAPP_URL = `https://wa.me/91${PHONE}`;
 export const EMAIL = "contact@gdsmedia.in";
 export const CALENDLY_URL = "https://calendly.com/gdstejovex/ai-powered-marketing";
 export const BUSINESS_HOURS = "Mo-Sa 11:00-20:00";
+export const INSTAGRAM_URL = "https://www.instagram.com/gdsmediaoffical/";
+export const FACEBOOK_URL = "https://www.facebook.com/GDSMEDIAMUMBAI/";
 
 export interface RouteConfig {
   path: string;

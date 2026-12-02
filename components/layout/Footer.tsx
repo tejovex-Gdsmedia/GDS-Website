@@ -1,6 +1,29 @@
 import Link from "next/link";
 import Image from "next/image";
-import { BRAND_NAME, PHONE, EMAIL, WHATSAPP_URL, CALENDLY_URL, SITE_URL } from "@/lib/routes";
+import { BRAND_NAME, PHONE, EMAIL, WHATSAPP_URL, CALENDLY_URL, SITE_URL, INSTAGRAM_URL, FACEBOOK_URL } from "@/lib/routes";
+
+const SOCIAL_LINKS = [
+  {
+    label: "Instagram",
+    href: INSTAGRAM_URL,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-full h-full">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    label: "Facebook",
+    href: FACEBOOK_URL,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-full h-full">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M15 8.5h-2a2 2 0 0 0-2 2V13H9v3h2v6h3v-6h2.2l.8-3h-3V11a.75.75 0 0 1 .75-.75H15Z" />
+      </svg>
+    ),
+  },
+];
 
 const SERVICE_LINKS = [
   { label: "Performance Marketing", href: "/services/performance-marketing" },
@@ -56,7 +79,20 @@ export function Footer() {
               </a>
               <span className="text-brand-blue">HOURS: Mon–Sat, 11AM–8PM IST</span>
             </div>
-            {/* TODO: add verified social profile links */}
+            <div className="flex items-center gap-3 mt-6">
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="w-8 h-8 flex items-center justify-center rounded-full border border-brand-ink/15 text-brand-ink/60 hover:text-brand-blue hover:border-brand-blue/40 transition-colors"
+                >
+                  <span className="w-4 h-4">{social.icon}</span>
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Services */}

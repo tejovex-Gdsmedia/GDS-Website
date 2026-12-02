@@ -4,6 +4,8 @@ import {
   PHONE,
   EMAIL,
   BUSINESS_HOURS,
+  INSTAGRAM_URL,
+  FACEBOOK_URL,
 } from "./routes";
 
 // ─── Organization / ProfessionalService ──────────────────────────────────────
@@ -23,10 +25,9 @@ export function organizationSchema() {
       name: "India",
     },
     sameAs: [
-      // TODO: add verified social profile URLs
-      // "https://www.instagram.com/gdsmedia",
-      // "https://www.facebook.com/gdsmedia",
-      // "https://www.linkedin.com/company/gdsmedia",
+      INSTAGRAM_URL,
+      FACEBOOK_URL,
+      // TODO: add LinkedIn (and any other verified social profile URLs)
     ],
     description:
       "GDS Media is an AI-powered digital marketing agency for Indian businesses and MSMEs, offering AI ad films, brand strategy, Meta and Google advertising, and AI-driven sales automation.",
