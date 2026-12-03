@@ -6,6 +6,23 @@ import { AnimatedTestimonialsGrid } from "@/components/about/AnimatedTestimonial
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+function StarRating({ rating }: { rating: number }) {
+  return (
+    <div className="flex items-center gap-0.5 mb-3" aria-label={`${rating} out of 5 stars`}>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <svg
+          key={i}
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          className={`w-3.5 h-3.5 ${i < rating ? "text-brand-orange" : "text-brand-ink/15"}`}
+        >
+          <path d="M10 1.5l2.47 5.01 5.53.8-4 3.9.94 5.5L10 14.9l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5Z" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
 function QuoteCard({ testimonial, hidden }: { testimonial: Testimonial; hidden?: boolean }) {
   const meta = [testimonial.role, testimonial.business, testimonial.city].filter(Boolean).join(", ");
 
@@ -15,6 +32,7 @@ function QuoteCard({ testimonial, hidden }: { testimonial: Testimonial; hidden?:
       className="flex-shrink-0 w-[320px] sm:w-[380px] rounded-md border border-brand-blue/15 bg-brand-surface/40 shadow-soft-sm p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-soft-lg hover:border-brand-blue/40"
     >
       <div>
+        {testimonial.rating !== undefined && <StarRating rating={testimonial.rating} />}
         <motion.span
           aria-hidden="true"
           initial={{ opacity: 0, scale: 0.7 }}
@@ -54,13 +72,13 @@ function QuoteCard({ testimonial, hidden }: { testimonial: Testimonial; hidden?:
 
 /**
  * Renders testimonials from data/testimonials.ts. Only entries with
- * approved: true are shown. While none are approved (today's state,
- * including the 3 pending quotes awaiting review), this stays exactly
- * as the plain two-card grid (AnimatedTestimonialsGrid) -- no carousel
- * over unapproved content. Once entries are marked approved, this
- * switches to an auto-scrolling marquee (duplicated track, CSS
- * transform loop, paused on hover) with a card hover lift/glow, a
- * fade-in quote, and animated quote marks.
+ * approved: true are shown; unapproved/pending quotes stay invisible.
+ * With no approved entries this falls back to the plain two-card grid
+ * (AnimatedTestimonialsGrid) -- no carousel over unapproved content.
+ * Once entries are approved, this is an auto-scrolling marquee
+ * (duplicated track, CSS transform loop, paused on hover) with a card
+ * hover lift/glow, a fade-in quote, an optional star rating, and
+ * animated quote marks.
  */
 export function TestimonialsCarousel() {
   const reduced = useReducedMotion() ?? false;
