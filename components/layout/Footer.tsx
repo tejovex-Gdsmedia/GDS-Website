@@ -18,8 +18,8 @@ const SOCIAL_LINKS = [
     label: "Facebook",
     href: FACEBOOK_URL,
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-full h-full">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M15 8.5h-2a2 2 0 0 0-2 2V13H9v3h2v6h3v-6h2.2l.8-3h-3V11a.75.75 0 0 1 .75-.75H15Z" />
+      <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" className="w-full h-full">
+        <path d="M13.5 21.9v-8.4h2.8l.42-3.26h-3.22V8.04c0-.94.26-1.58 1.6-1.58h1.72V3.56c-.3-.04-1.3-.13-2.48-.13-2.46 0-4.14 1.5-4.14 4.26v2.38H7.14v3.26h2.56v8.4h3.8Z" />
       </svg>
     ),
   },

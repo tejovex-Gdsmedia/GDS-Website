@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { getRoute, PHONE, EMAIL, WHATSAPP_URL, CALENDLY_URL } from "@/lib/routes";
+import { getRoute, PHONE, EMAIL, WHATSAPP_URL, CALENDLY_URL, INSTAGRAM_URL, FACEBOOK_URL } from "@/lib/routes";
 import { buildMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/schema/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -33,6 +33,22 @@ const CHANNELS = [
     action: "Write to us",
     href: `mailto:${EMAIL}`,
     external: false,
+    accent: "bg-brand-blue text-white",
+  },
+  {
+    name: "Instagram",
+    detail: "@gdsmediaoffical",
+    action: "Open Instagram",
+    href: INSTAGRAM_URL,
+    external: true,
+    accent: "bg-brand-blue text-white",
+  },
+  {
+    name: "Facebook",
+    detail: "GDS Media Mumbai",
+    action: "Open Facebook",
+    href: FACEBOOK_URL,
+    external: true,
     accent: "bg-brand-blue text-white",
   },
 ];
