@@ -510,3 +510,55 @@ body {
     animation: none;
   }
 }
+
+/* Service pages — "The Problem We Solve" soft floating ambient glow */
+.service-ambient-glow {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(80%, 620px);
+  aspect-ratio: 1.4;
+  background: radial-gradient(closest-side, rgba(0, 118, 163, 0.1), transparent 70%);
+  filter: blur(48px);
+  animation: cta-ambient-float 12s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-ambient-glow {
+    animation: none;
+  }
+}
+
+/* Service pages — "How It Works" large step numbers float gently */
+.process-number-float {
+  animation: process-number-float 7s ease-in-out infinite;
+}
+
+@keyframes process-number-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-number-float {
+    animation: none;
+  }
+}
+
+/* Service pages — "How It Works" connecting beam glow */
+.process-beam {
+  background: linear-gradient(180deg, transparent, rgba(0, 118, 163, 0.55), rgba(255, 152, 16, 0.4), transparent);
+  box-shadow: 0 0 12px rgba(0, 118, 163, 0.35);
+}
+
+@media (min-width: 768px) {
+  .process-beam {
+    background: linear-gradient(90deg, transparent, rgba(0, 118, 163, 0.55), rgba(255, 152, 16, 0.4), transparent);
+  }
+}

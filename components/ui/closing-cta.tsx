@@ -13,6 +13,8 @@ import { CALENDLY_URL, WHATSAPP_URL } from "@/lib/routes";
 interface ClosingCtaProps {
   heading: string;
   subheading: string;
+  /** Defaults to "Book Your Strategy Call" (homepage/about copy). Service pages pass their own approved label. */
+  primaryButtonLabel?: string;
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -111,7 +113,7 @@ function SweepHeading({ text, reduced }: { text: string; reduced: boolean }) {
  * sweep + pulsing glow and the WhatsApp button a hover ripple. Both buttons
  * scale slightly on tap. All text, links, fonts and colours are unchanged.
  */
-export function ClosingCta({ heading, subheading }: ClosingCtaProps) {
+export function ClosingCta({ heading, subheading, primaryButtonLabel = "Book Your Strategy Call" }: ClosingCtaProps) {
   const reduced = useReducedMotion() ?? false;
   const cardRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0.5);
@@ -222,7 +224,7 @@ export function ClosingCta({ heading, subheading }: ClosingCtaProps) {
                 rel="noopener noreferrer"
                 className="cta-btn-shine cta-btn-glow group/btn rounded-full px-8 py-4 bg-brand-orange text-brand-ink font-mono font-black uppercase tracking-wider text-sm hover:bg-brand-orange-vivid transition-all duration-300 shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 inline-flex items-center justify-center gap-2"
               >
-                Book Your Strategy Call
+                {primaryButtonLabel}
                 <span className="inline-block transition-transform duration-300 group-hover/btn:translate-x-1">
                   →
                 </span>
